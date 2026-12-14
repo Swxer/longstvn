@@ -2,7 +2,7 @@ import AssaultCube from "../images/project/AssaultCubeTrainer.png";
 import LoopMania from "../images/project/loopmania.png";
 import InstaCook from "../images/project/recipe.png";
 import HamsterHealth from "../images/project/hamsterhealth.png";
-import Transcriber from "../images/project/transcriber.png";
+import Transcriber from "../images/project/transcriber2.png";
 import SnakeSSH from "../images/project/snake2.png";
 import FactoryReset from "../images/project/FactoryReset.png";
 
