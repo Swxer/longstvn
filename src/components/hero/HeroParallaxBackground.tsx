@@ -1,145 +1,174 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
+import type { MotionStyle } from "motion/react";
+import type { ReactNode } from "react";
 import { StarCanvas } from "./StarCanvas";
+import type { HeroParallax } from "../../hooks/useParallaxScroll";
 import sky from "../../images/hero/sky.png";
 import city1 from "../../images/hero/city1.png";
 import city2 from "../../images/hero/city2.png";
 import city3 from "../../images/hero/city3.png";
 import city4 from "../../images/hero/city4.png";
-import city5v2 from "../../images/hero/city5-2.png";
 import moon from "../../images/hero/moon.png";
-import type { MotionStyle } from "motion";
-import { useParallaxScroll } from "../../hooks/useParallaxScroll";
 
-const HeroParallaxBackground = () => {
-  const { city1Y, city2Y, city3Y, city4Y, city5Y, nameY, skyY, moonY, starsY } =
-    useParallaxScroll();
+interface HeroParallaxBackgroundProps {
+  parallax: HeroParallax;
+  /** Name and CTAs, painted behind the furthest skyline. */
+  children?: ReactNode;
+}
 
-  const cityScaleSize = 0.7;
+const CITY_SCALE = 0.7;
 
-  const backCities = [
-    { src: city1, y: city1Y, zIndex: 1 },
-    { src: city2, y: city2Y, zIndex: 2 },
-    { src: city3, y: city3Y, zIndex: 3 },
-  ];
+/**
+ * The city art is low resolution by design, so layers are drawn large and
+ * scaled down. Keeping the scale constant (instead of animating it) plus
+ * promoting each layer lets the compositor move them without re-rasterising
+ * the art on every scroll frame.
+ */
+const layerStyle: MotionStyle = {
+  position: "absolute",
+  bottom: 0,
+  left: "50%",
+  x: "-50%",
+  height: "100%",
+  width: "auto",
+  imageRendering: "pixelated",
+  willChange: "transform",
+  backfaceVisibility: "hidden",
+  pointerEvents: "none",
+  userSelect: "none",
+};
 
-  const layerStyle: MotionStyle = {
-    position: "absolute",
-    bottom: 0,
-    left: "50%", // Anchor to the horizontal center
-    x: "-50%", // Framer Motion shorthand for translateX(-50%)
-    height: "100%", // Maintain full height
-    width: "auto", // Let width expand naturally beyond screen edges
-    objectFit: "cover", // Use cover or fill to ensure no gaps
-    imageRendering: "pixelated", // Crucial for Steven's pixel art style
-  };
+const backCities = [
+  { src: city1, key: "city1", zIndex: 1 },
+  { src: city2, key: "city2", zIndex: 2 },
+  { src: city3, key: "city3", zIndex: 3 },
+];
 
-  const skyStyle: React.CSSProperties = {
-    ...layerStyle,
-    bottom: "auto",
-    top: 0,
-  };
+const HeroParallaxBackground = ({
+  parallax,
+  children,
+}: HeroParallaxBackgroundProps) => {
+  const {
+    skyY,
+    starsY,
+    moonY,
+    contentY,
+    city1Y,
+    city2Y,
+    city3Y,
+    city4Y,
+    introOpacity,
+    introVisibility,
+  } = parallax;
+
+  const cityY = [city1Y, city2Y, city3Y];
 
   return (
     <div
+      aria-hidden="true"
       style={{
-        position: "fixed",
+        position: "absolute",
         inset: 0,
-        zIndex: 1,
-        backgroundColor: "#010127",
         overflow: "hidden",
+        backgroundColor: "#010127",
+        isolation: "isolate",
+        contain: "paint",
       }}
     >
-      <motion.img src={sky} style={{ ...skyStyle, y: skyY }} />
-      {/* Stars Layer */}
+      <motion.img
+        src={sky}
+        alt=""
+        draggable={false}
+        decoding="async"
+        fetchPriority="high"
+        style={{
+          ...layerStyle,
+          bottom: "auto",
+          top: 0,
+          height: "100%",
+          width: "auto",
+          y: skyY,
+        }}
+      />
+
       <motion.div
         style={{
           position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
+          inset: 0,
           y: starsY,
+          willChange: "transform",
         }}
       >
         <StarCanvas />
       </motion.div>
+
       <motion.img
         src={moon}
+        alt=""
+        draggable={false}
+        decoding="async"
         style={{
-          y: moonY,
           position: "absolute",
           right: "10%",
           top: "5%",
           width: "120px",
+          height: "auto",
           imageRendering: "pixelated",
+          willChange: "transform",
+          pointerEvents: "none",
+          y: moonY,
         }}
       />
 
-      {backCities.map(({ src, y, zIndex }) => (
+      {backCities.map(({ src, key, zIndex }, index) => (
         <motion.img
-          key={zIndex}
+          key={key}
           src={src}
+          alt=""
+          draggable={false}
+          decoding="async"
           style={{
             ...layerStyle,
-            y,
-            x: "-50%",
+            y: cityY[index],
             zIndex,
-            scale: cityScaleSize,
+            scale: CITY_SCALE,
             transformOrigin: "bottom",
           }}
         />
       ))}
 
-      {/* THE SANDWICHED NAME (Between City 3 and 4) */}
+      {/* Name + intro, behind every skyline so the cities bury them. */}
       <motion.div
         style={{
           position: "absolute",
-          width: "100%",
-          height: "100%",
+          inset: 0,
+          zIndex: 0,
           display: "flex",
+          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          paddingBottom: "30vh",
-          zIndex: 0, // Higher than city 3, lower than city 4
-          y: nameY,
-          color: "white",
-          fontFamily: "'Jersey 15', sans-serif",
-          fontSize: "2vw", // Adjust size for better fit
-          textShadow:
-            "0 0 10px #FF69B4, 0 0 20px #FF69B4, 0 0 30px #6f00ffff, 0 0 40px #FF69B4, 0 0 70px #FF69B4, 0 0 80px #FF69B4, 0 0 100px #FF69B4, 0 0 150px #FF69B4",
-          pointerEvents: "none", // Ensures you can still click things behind it
+          padding: "0 5vw 30vh",
+          textAlign: "center",
+          opacity: introOpacity,
+          visibility: introVisibility,
+          willChange: "transform, opacity",
+          y: contentY,
         }}
       >
-        <h1>Steven Long Nguyen</h1>
+        {children}
       </motion.div>
 
-      {/* Front City (covers the bottom of the name as it rises) */}
       <motion.img
         src={city4}
+        alt=""
+        draggable={false}
+        decoding="async"
         style={{
           ...layerStyle,
           y: city4Y,
-          x: "-50%",
           zIndex: 5,
-          scale: cityScaleSize,
+          scale: CITY_SCALE,
           transformOrigin: "bottom",
-        }}
-      />
-      <motion.div
-        style={{
-          position: "absolute",
-          bottom: "-95vh",
-          left: 0,
-          right: 0,
-          height: "120vh", // viewport-relative height
-          zIndex: 6,
-          y: city5Y, // keep parallax
-          backgroundImage: `url(${city5v2})`,
-          backgroundSize: "auto 145%", // auto width, full height
-          backgroundPosition: "center 80%",
-          minWidth: "100vw", // ensures coverage
-          width: "100%", // fallback
-          imageRendering: "pixelated",
         }}
       />
     </div>

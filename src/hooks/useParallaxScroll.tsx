@@ -1,56 +1,54 @@
-import { useScroll, useTransform } from "framer-motion";
+import type { RefObject } from "react";
+import { useScroll, useTransform } from "motion/react";
 
-export const useParallaxScroll = () => {
-  const { scrollY } = useScroll();
-
-  const scrollEndPoint = 800; // Adjust this value based on how far you want the parallax to affect
-
-  // Mapping scroll (0 to 800px) to movement
-  const skyY = useTransform(scrollY, [0, scrollEndPoint], [0, -35], {
-    clamp: false,
-  });
-  const moonY = useTransform(scrollY, [0, scrollEndPoint], [0, -50], {
-    clamp: false,
-  });
-
-  // City layers (slow to fast)
-  const city1Y = useTransform(scrollY, [0, scrollEndPoint], [0, -390], {
-    clamp: false,
-  });
-  const city2Y = useTransform(scrollY, [0, scrollEndPoint], [0, -490], {
-    clamp: false,
-  });
-  const city3Y = useTransform(scrollY, [0, scrollEndPoint], [0, -590], {
-    clamp: false,
-  });
-  const nameY = useTransform(scrollY, [0, scrollEndPoint], [0, -200], {
-    clamp: false,
+/**
+ * Scroll-linked parallax for the fixed backdrop.
+ *
+ * The near skyline is part of the page flow, so it doubles as the scroll
+ * target: progress runs from when it fills the viewport to when it has
+ * scrolled away. Transforms are driven straight from that progress — no extra
+ * spring — so the backdrop and the in-flow skyline share Lenis' clock and can
+ * never drift apart.
+ */
+export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
+  const { scrollYProgress } = useScroll({
+    target,
+    offset: ["start start", "end start"],
   });
 
-  const city4Y = useTransform(scrollY, [0, scrollEndPoint], [0, -690], {
-    clamp: false,
-  });
-  const city5Y = useTransform(scrollY, [0, scrollEndPoint], [0, -800], {
-    clamp: false,
-  });
-  const starsY = useTransform(scrollY, [0, scrollEndPoint], [0, -40], {
-    clamp: false,
-  });
-  const heroContentY = useTransform(scrollY, [0, scrollEndPoint], [0, -40], {
-    clamp: false,
-  });
+  const progress = scrollYProgress;
+
+  // Distances are in viewport units, so the composition scales with the screen.
+  // The nearer backdrop layers track close to page speed so the in-flow
+  // skyline/body group does not feel like it is rushing past the scene.
+  const skyY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
+  const starsY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);
+  const moonY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
+  const contentY = useTransform(progress, [0, 1], ["0vh", "-16vh"]);
+
+  const city1Y = useTransform(progress, [0, 1], ["0vh", "-46vh"]);
+  const city2Y = useTransform(progress, [0, 1], ["0vh", "-60vh"]);
+  const city3Y = useTransform(progress, [0, 1], ["0vh", "-74vh"]);
+  const city4Y = useTransform(progress, [0, 1], ["0vh", "-88vh"]);
+
+  const introOpacity = useTransform(progress, [0, 0.5, 0.72], [1, 1, 0]);
+  // Also remove the hero copy from the tab order once it has faded out.
+  const introVisibility = useTransform(progress, (value) =>
+    value > 0.7 ? "hidden" : "visible",
+  );
 
   return {
-    scrollY,
+    skyY,
+    starsY,
+    moonY,
+    contentY,
     city1Y,
     city2Y,
     city3Y,
     city4Y,
-    city5Y,
-    nameY,
-    skyY,
-    moonY,
-    starsY,
-    heroContentY,
+    introOpacity,
+    introVisibility,
   };
 };
+
+export type HeroParallax = ReturnType<typeof useParallaxScroll>;

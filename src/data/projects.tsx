@@ -1,10 +1,10 @@
-import AssaultCube from "../images/project/AssaultCubeTrainer.png";
-import LoopMania from "../images/project/loopmania.png";
-import InstaCook from "../images/project/recipe.png";
-import HamsterHealth from "../images/project/hamsterhealth.png";
-import Transcriber from "../images/project/transcriber2.png";
-import SnakeSSH from "../images/project/snake2.png";
-import FactoryReset from "../images/project/FactoryReset.png";
+import AssaultCube from "../images/project/AssaultCubeTrainer.webp";
+import LoopMania from "../images/project/loopmania.webp";
+import InstaCook from "../images/project/recipe.webp";
+import HamsterHealth from "../images/project/hamsterhealth.webp";
+import Transcriber from "../images/project/transcriber2.webp";
+import SnakeSSH from "../images/project/snake2.webp";
+import FactoryReset from "../images/project/FactoryReset.webp";
 
 export interface Project {
   title: string;
@@ -12,6 +12,7 @@ export interface Project {
   image: string;
   githubUrl: string;
   demoUrl?: string;
+  tags: string[];
 }
 
 export const projects: Project[] = [
@@ -21,6 +22,7 @@ export const projects: Project[] = [
       "Real-time multiplayer Snake game that runs directly in your terminal via SSH. Built with C#, .NET, and SignalR. All deployed on GCP.",
     image: SnakeSSH,
     githubUrl: "https://github.com/Swxer/Multiplayer-CLI-Snake",
+    tags: ["C#", ".NET", "SignalR", "GCP"],
   },
   {
     title: "Instacook",
@@ -29,22 +31,25 @@ export const projects: Project[] = [
     image: InstaCook,
     githubUrl: "https://github.com/Swxer/Instacook",
     demoUrl: "https://instacook-app.netlify.app/",
+    tags: ["React", "TypeScript", "GraphQL", "Node.js"],
   },
   {
     title: "Guitar Tab Transcriber",
     description:
-      "A tool that processes an audio file, analyses its melody, and converts the musical data into a clean, readable ASCII guitar tablature.",
+      "A full-stack tool that processes an audio file, detects its melody with Spotify's Basic Pitch model, and converts it into readable ASCII guitar tablature.",
     image: Transcriber,
     githubUrl: "https://github.com/Swxer/guitar-tab-transcriber",
     demoUrl: "https://guitar-tab-transcriber.netlify.app/",
+    tags: ["Python", "TypeScript", "Basic Pitch"],
   },
   {
     title: "Factory Reset",
     description:
-      "2D Top-down Shooter made with C# and Unity. Features include dynamic enemy AI, variety of weapons and player upgrades.",
+      "2D top-down shooter made with C# and Unity. Features dynamic enemy AI, a variety of weapons, and player upgrades.",
     image: FactoryReset,
     githubUrl: "https://github.com/Brownie-Dog/factory-reset",
     demoUrl: "https://browniedog-corp.itch.io/factory-reset",
+    tags: ["C#", "Unity", "ShaderLab"],
   },
   {
     title: "Hamster Health",
@@ -52,6 +57,7 @@ export const projects: Project[] = [
       "Hackathon project (ranked top 16 of 75 teams) focused on organization, habit tracking, and user motivation.",
     image: HamsterHealth,
     githubUrl: "https://github.com/Team-Hamsterdam",
+    tags: ["Hackathon", "Team project"],
   },
   {
     title: "Loop Mania",
@@ -59,6 +65,7 @@ export const projects: Project[] = [
       "A 2D strategy game featuring cyclical map traversal, automated character movement, and dynamic battle elements.",
     image: LoopMania,
     githubUrl: "https://github.com/Swxer/Loop-Mania",
+    tags: ["Java", "Game dev"],
   },
   {
     title: "AssaultCube Trainer",
@@ -66,5 +73,6 @@ export const projects: Project[] = [
       "Runtime memory modification tool for real-time memory manipulation and advanced in-game functionality.",
     image: AssaultCube,
     githubUrl: "https://github.com/Swxer/AssaultCube-v1.2.0.2-Trainer",
+    tags: ["C#", "Memory"],
   },
 ];
