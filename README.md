@@ -41,13 +41,12 @@ const { scrollYProgress } = useScroll({
   offset: ["start start", "end start"], // 0 -> 1 over one viewport of scroll
 });
 
-const smoothed = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-const city1Y = useTransform(smoothed, [0, 1], ["0vh", "-46vh"]);
-const city4Y = useTransform(smoothed, [0, 1], ["0vh", "-88vh"]);
+const city1Y = useTransform(scrollYProgress, [0, 1], ["0vh", "-46vh"]);
+const city4Y = useTransform(scrollYProgress, [0, 1], ["0vh", "-88vh"]);
 ```
 
 - Distances are in `vh`, so the composition works the same on every screen size.
-- The spring absorbs Lenis' stepped scroll updates, which removes micro-jitter.
+- Transforms read `scrollYProgress` directly. Lenis already smooths the scroll, so the backdrop and the in-flow skyline share one clock — adding a spring on top makes the backdrop trail the page and exposes the bottom of the art.
 - Backdrop layers are promoted with `will-change: transform`, so scrolling is compositor-only and the art is never re-rasterised per frame.
 - Motion runs regardless of the OS "reduce motion" setting, because the hero is the point of the site.
 

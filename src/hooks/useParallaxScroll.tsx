@@ -1,13 +1,14 @@
 import type { RefObject } from "react";
-import { useScroll, useSpring, useTransform } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
 
 /**
  * Scroll-linked parallax for the fixed backdrop.
  *
  * The near skyline is part of the page flow, so it doubles as the scroll
  * target: progress runs from when it fills the viewport to when it has
- * scrolled away. A spring sits between the scroll position and the layers so
- * Lenis' stepping does not show up as micro-jitter.
+ * scrolled away. Transforms are driven straight from that progress — no extra
+ * spring — so the backdrop and the in-flow skyline share Lenis' clock and can
+ * never drift apart.
  */
 export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   const { scrollYProgress } = useScroll({
@@ -15,14 +16,7 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
     offset: ["start start", "end start"],
   });
 
-  // The motion is the point of this hero, so it runs regardless of OS
-  // animation settings.
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 30,
-    mass: 0.35,
-    restDelta: 0.001,
-  });
+  const progress = scrollYProgress;
 
   // Distances are in viewport units, so the composition scales with the screen.
   // The nearer backdrop layers track close to page speed so the in-flow
