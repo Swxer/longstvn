@@ -20,7 +20,7 @@ const ScrollCue = () => {
       aria-hidden="true"
     >
       <span>Scroll</span>
-      <span>↓</span>
+      <span className="scroll-cue__arrow">↓</span>
     </div>
   );
 };

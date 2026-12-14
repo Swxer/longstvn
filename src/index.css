@@ -105,4 +105,18 @@ html.lenis body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* The scroll hint is intentionally animated even when motion is reduced. */
+  .scroll-cue {
+    animation-duration: 3.2s !important;
+  }
+
+  .scroll-cue__arrow {
+    animation-duration: 1.6s !important;
+  }
+
+  .scroll-cue,
+  .scroll-cue__arrow {
+    animation-iteration-count: infinite !important;
+  }
 }

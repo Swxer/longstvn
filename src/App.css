@@ -185,15 +185,15 @@
   align-items: center;
   gap: 2px;
   padding: 6px 12px;
-  color: #ffe066;
+  color: #ffffff;
   font-family: "Jersey 15", sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  background-color: rgba(1, 1, 39, 0.6);
-  border: 1px solid rgba(255, 224, 102, 0.35);
+  background-color: rgba(1, 1, 39, 1);
+  border: 1px solid rgb(236, 235, 227);
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 1;
   transform: translateX(-50%);
   transition:
     opacity 0.18s ease,
@@ -209,16 +209,32 @@
     visibility 0s 0.18s;
 }
 
+.scroll-cue__arrow {
+  display: inline-block;
+  animation: cue-arrow 1.6s ease-in-out infinite;
+}
+
 @keyframes cue-glow {
   0%,
   100% {
-    color: #ffe066;
-    text-shadow: 0 0 8px rgba(255, 224, 102, 0.5);
+    color: #ffffff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
   }
 
   50% {
-    color: #fff9c4;
-    text-shadow: 0 0 20px rgba(255, 224, 102, 0.95);
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.8);
+  }
+}
+
+@keyframes cue-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
   }
 }
 
