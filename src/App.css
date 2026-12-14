@@ -130,24 +130,20 @@
   image-rendering: pixelated;
 }
 
-.hero::before,
-.hero::after {
+.hero::before {
   position: absolute;
+  top: 0;
   right: 0;
   left: 0;
   z-index: 7;
-  content: "";
-  pointer-events: none;
-}
-
-.hero::before {
-  top: 0;
   height: 18vh;
+  content: "";
   background: linear-gradient(
     to bottom,
     rgba(1, 1, 39, 0.6),
     rgba(1, 1, 39, 0)
   );
+  pointer-events: none;
 }
 
 .hero__name {

@@ -16,14 +16,14 @@ interface ProjectCardProps {
   tags: string[];
 }
 
-const ProjectCard: React.FC<ProjectCardProps> = ({
+const ProjectCard = ({
   title,
   description,
   image,
   githubUrl,
   demoUrl,
   tags,
-}) => {
+}: ProjectCardProps) => {
   const primaryUrl = demoUrl ?? githubUrl;
 
   return (
@@ -55,8 +55,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             alt={`${title} screenshot`}
             loading="lazy"
             decoding="async"
-            width={1280}
-            height={720}
+            width={1200}
+            height={675}
           />
         </div>
 

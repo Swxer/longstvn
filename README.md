@@ -83,11 +83,11 @@ src/
 │   ├── TechStack.tsx                   # Grouped tech stack display
 │   └── Footer.tsx                      # Footer with social links
 ├── hooks/
-│   └── useParallaxScroll.tsx           # Scroll-to-Y transforms for parallax layers
+│   └── useParallaxScroll.ts            # Scroll-to-Y transforms for parallax layers
 ├── data/
 │   ├── profile.ts                      # Name, socials, resume link (add yours here)
-│   ├── techStacks.tsx                  # Tech stack data (category, core flag, icons)
-│   └── projects.tsx                    # Projects data (title, description, tags, links)
+│   ├── techStacks.ts                   # Tech stack data (category, icons)
+│   └── projects.ts                     # Projects data (title, description, tags, links)
 ├── styles/
 │   └── sections.ts                     # Shared section heading styles
 ├── assets/
@@ -105,7 +105,7 @@ src/
 
 - **Profile details**: `src/data/profile.ts` - set `resumeUrl` and the Resume button appears in the nav.
 - **Fonts**: Jersey 15 is self-hosted (`src/assets/fonts`), so first paint never waits on Google Fonts.
-- **Parallax speeds**: edit `src/hooks/useParallaxScroll.tsx` to change how fast each layer moves.
+- **Parallax speeds**: edit `src/hooks/useParallaxScroll.ts` to change how fast each layer moves.
 - **Add a parallax layer**: copy an existing `<motion.img>` pattern in `HeroParallaxBackground.tsx`.
 - **Image assets**: hero images are PNG (pixel art); project screenshots are WebP, capped at 1200px wide at quality 90.
 - **Deployment**: GitHub repo is linked to Netlify - every push to `main` auto-deploys the site.

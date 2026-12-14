@@ -3,7 +3,7 @@ import LoopMania from "../images/project/loopmania.webp";
 import InstaCook from "../images/project/recipe.webp";
 import HamsterHealth from "../images/project/hamsterhealth.webp";
 import Transcriber from "../images/project/transcriber2.webp";
-import SnakeSSH from "../images/project/snake2.webp";
+import SnakeGame from "../images/project/snake2.webp";
 import FactoryReset from "../images/project/FactoryReset.webp";
 
 export interface Project {
@@ -20,7 +20,7 @@ export const projects: Project[] = [
     title: "Multiplayer CLI Snake Game",
     description:
       "Real-time multiplayer Snake game that runs directly in your terminal via SSH. Built with C#, .NET, and SignalR. All deployed on GCP.",
-    image: SnakeSSH,
+    image: SnakeGame,
     githubUrl: "https://github.com/Swxer/Multiplayer-CLI-Snake",
     tags: ["C#", ".NET", "SignalR", "GCP"],
   },
