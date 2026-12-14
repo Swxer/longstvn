@@ -1,20 +1,18 @@
 import { motion } from "motion/react";
 import type { MotionStyle } from "motion/react";
-import type { ReactNode, RefObject } from "react";
+import type { ReactNode } from "react";
 import { StarCanvas } from "./StarCanvas";
-import { useParallaxScroll } from "../../hooks/useParallaxScroll";
+import type { HeroParallax } from "../../hooks/useParallaxScroll";
 import sky from "../../images/hero/sky.png";
 import city1 from "../../images/hero/city1.png";
 import city2 from "../../images/hero/city2.png";
 import city3 from "../../images/hero/city3.png";
 import city4 from "../../images/hero/city4.png";
-import city5v2 from "../../images/hero/city5-2.png";
 import moon from "../../images/hero/moon.png";
 
 interface HeroParallaxBackgroundProps {
-  /** The hero element the scroll progress is measured against. */
-  target: RefObject<HTMLElement | null>;
-  /** Name and CTAs, sandwiched between the back and front cities. */
+  parallax: HeroParallax;
+  /** Name and CTAs, painted behind the furthest skyline. */
   children?: ReactNode;
 }
 
@@ -47,7 +45,7 @@ const backCities = [
 ];
 
 const HeroParallaxBackground = ({
-  target,
+  parallax,
   children,
 }: HeroParallaxBackgroundProps) => {
   const {
@@ -59,10 +57,9 @@ const HeroParallaxBackground = ({
     city2Y,
     city3Y,
     city4Y,
-    city5Y,
     introOpacity,
     introVisibility,
-  } = useParallaxScroll(target);
+  } = parallax;
 
   const cityY = [city1Y, city2Y, city3Y];
 
@@ -140,12 +137,12 @@ const HeroParallaxBackground = ({
         />
       ))}
 
-      {/* Name + intro, revealed between the far and near skylines. */}
+      {/* Name + intro, behind every skyline so the cities bury them. */}
       <motion.div
         style={{
           position: "absolute",
           inset: 0,
-          zIndex: 4,
+          zIndex: 0,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -172,26 +169,6 @@ const HeroParallaxBackground = ({
           zIndex: 5,
           scale: CITY_SCALE,
           transformOrigin: "bottom",
-        }}
-      />
-
-      {/* Closest layer: the street-level buildings that swallow the intro. */}
-      <motion.div
-        style={{
-          position: "absolute",
-          bottom: "-95vh",
-          left: 0,
-          right: 0,
-          height: "120vh",
-          zIndex: 6,
-          y: city5Y,
-          backgroundImage: `url(${city5v2})`,
-          backgroundSize: "auto 145%",
-          backgroundPosition: "center 80%",
-          backgroundRepeat: "no-repeat",
-          imageRendering: "pixelated",
-          willChange: "transform",
-          pointerEvents: "none",
         }}
       />
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { hasResume, profile } from "../data/profile";
 
 const LINKS = [
@@ -8,20 +9,17 @@ const LINKS = [
 ];
 
 const NavBar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-      // Above the first section the observer has nothing to report, so clear
-      // the stale highlight instead of leaving the last section active.
-      if (window.scrollY < 200) setActive("");
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  // Darken the bar continuously instead of snapping at a threshold.
+  const backdropOpacity = useTransform(scrollY, [0, 360], [0, 1]);
+
+  useMotionValueEvent(scrollY, "change", (value) => {
+    // Above the first section the observer has nothing to report, so clear
+    // the stale highlight instead of leaving the last section active.
+    if (value < 200) setActive("");
+  });
 
   useEffect(() => {
     const sections = LINKS.map(({ id }) => document.getElementById(id)).filter(
@@ -44,12 +42,18 @@ const NavBar = () => {
   }, []);
 
   return (
-    <header className={`nav${scrolled ? " is-scrolled" : ""}`}>
+    <header className="nav">
+      <motion.div
+        className="nav__backdrop"
+        style={{ opacity: backdropOpacity }}
+        aria-hidden="true"
+      />
+
       <a className="nav__brand" href="#top">
         SLN
       </a>
 
-      <nav aria-label="Sections">
+      <nav className="nav__menu" aria-label="Sections">
         <ul className="nav__links">
           {LINKS.map(({ id, label }) => (
             <li key={id}>

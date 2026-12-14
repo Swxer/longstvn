@@ -28,7 +28,7 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   // Distances are in viewport units, so the composition scales with the screen.
   const skyY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);
   const starsY = useTransform(progress, [0, 1], ["0vh", "-5vh"]);
-  const moonY = useTransform(progress, [0, 1], ["0vh", "-7vh"]);
+  const moonY = useTransform(progress, [0, 1], ["0vh", "-2vh"]);
   const contentY = useTransform(progress, [0, 1], ["0vh", "-16vh"]);
 
   const city1Y = useTransform(progress, [0, 1], ["0vh", "-34vh"]);
@@ -43,6 +43,11 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
     value > 0.7 ? "hidden" : "visible",
   );
 
+  // The near skyline dissolves while the content rises behind it, so the
+  // transition is never a straight cut across the buildings.
+  const city5Opacity = useTransform(progress, [0.25, 0.62], [1, 0]);
+  const cueOpacity = useTransform(progress, [0, 0.05], [1, 0]);
+
   return {
     skyY,
     starsY,
@@ -55,5 +60,9 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
     city5Y,
     introOpacity,
     introVisibility,
+    city5Opacity,
+    cueOpacity,
   };
 };
+
+export type HeroParallax = ReturnType<typeof useParallaxScroll>;

@@ -71,8 +71,9 @@ src/
 │   └── Home.tsx                        # Home view - fixed hero + spacer + content
 ├── components/
 │   ├── hero/
-│   │   ├── HeroParallaxBackground.tsx  # Parallax layers (city1-5, sky, moon, stars)
-│   │   ├── HeroIntro.tsx               # Name, tagline and CTAs inside the parallax
+│   │   ├── HeroParallaxBackground.tsx  # Parallax layers (city1-4, sky, moon, stars)
+│   │   ├── HeroForeground.tsx          # Near skyline above the content, dissolves on scroll
+│   │   ├── HeroIntro.tsx               # Name and CTAs, buried behind the cities
 │   │   └── StarCanvas.tsx              # Canvas-rendered starfield (DPR aware)
 │   ├── projects/
 │   │   ├── ProjectSection.tsx          # Projects grid/section
