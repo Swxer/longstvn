@@ -2,6 +2,7 @@ import { useRef } from "react";
 import HeroParallaxBackground from "../components/hero/HeroParallaxBackground";
 import HeroForeground from "../components/hero/HeroForeground";
 import HeroIntro from "../components/hero/HeroIntro";
+import ScrollCue from "../components/hero/ScrollCue";
 import MainContent from "../components/MainContent";
 import NavBar from "../components/NavBar";
 import { useParallaxScroll } from "../hooks/useParallaxScroll";
@@ -15,6 +16,7 @@ const Home = () => {
   return (
     <div className="page" id="top">
       <NavBar />
+      <ScrollCue />
 
       <div className="hero">
         <HeroParallaxBackground parallax={parallax}>

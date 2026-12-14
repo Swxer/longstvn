@@ -3,9 +3,8 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
 import { hasResume, profile } from "../data/profile";
 
 const LINKS = [
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "stack", label: "Stack" },
-  { id: "contact", label: "Contact" },
 ];
 
 const NavBar = () => {

@@ -14,7 +14,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="GitHub"
         >
-          <GitHubIcon fontSize="small" />
+          <GitHubIcon sx={{ fontSize: 28 }} />
         </a>
         <a
           href={profile.linkedin}
@@ -22,7 +22,7 @@ const Footer = () => {
           rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
-          <LinkedInIcon fontSize="small" />
+          <LinkedInIcon sx={{ fontSize: 28 }} />
         </a>
       </div>
 
@@ -31,8 +31,8 @@ const Footer = () => {
         src={oiia}
         alt=""
         aria-hidden="true"
-        width={64}
-        height={64}
+        width={80}
+        height={80}
         loading="lazy"
         decoding="async"
       />

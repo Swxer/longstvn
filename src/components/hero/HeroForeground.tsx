@@ -19,11 +19,6 @@ const HeroForeground = ({ target }: HeroForegroundProps) => {
         className="hero-foreground__skyline"
         style={{ backgroundImage: `url(${city5v2})` }}
       />
-
-      <div className="hero__cue">
-        <span>Scroll</span>
-        <span>↓</span>
-      </div>
     </div>
   );
 };

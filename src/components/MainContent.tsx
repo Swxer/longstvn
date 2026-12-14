@@ -1,6 +1,5 @@
 import ProjectSection from "./projects/ProjectSection";
 import TechStack from "./TechStack";
-import Contact from "./Contact";
 import Footer from "./Footer";
 
 const MainContent = () => {
@@ -8,7 +7,6 @@ const MainContent = () => {
     <div className="content">
       <ProjectSection />
       <TechStack />
-      <Contact />
       <Footer />
     </div>
   );

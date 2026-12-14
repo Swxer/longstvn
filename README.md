@@ -72,20 +72,20 @@ src/
 │   ├── hero/
 │   │   ├── HeroParallaxBackground.tsx  # Parallax layers (city1-4, sky, moon, stars)
 │   │   ├── HeroForeground.tsx          # Near skyline in the page flow; body starts at its ground line
-│   │   ├── HeroIntro.tsx               # Name and CTAs, buried behind the cities
+│   │   ├── HeroIntro.tsx               # Name, buried behind the cities
+│   │   ├── ScrollCue.tsx               # Yellow scroll hint, hides on scroll
 │   │   └── StarCanvas.tsx              # Canvas-rendered starfield (DPR aware)
 │   ├── projects/
 │   │   ├── ProjectSection.tsx          # Projects grid/section
 │   │   └── ProjectCard.tsx             # Individual project card component
 │   ├── NavBar.tsx                      # Fixed nav with scroll-spy
-│   ├── MainContent.tsx                 # Content container (Projects, TechStack, Contact, Footer)
+│   ├── MainContent.tsx                 # Content container (Projects, TechStack, Footer)
 │   ├── TechStack.tsx                   # Grouped tech stack display
-│   ├── Contact.tsx                     # Contact CTAs
 │   └── Footer.tsx                      # Footer with social links
 ├── hooks/
 │   └── useParallaxScroll.tsx           # Scroll-to-Y transforms for parallax layers
 ├── data/
-│   ├── profile.ts                      # Name, socials, email/resume (add yours here)
+│   ├── profile.ts                      # Name, socials, resume link (add yours here)
 │   ├── techStacks.tsx                  # Tech stack data (category, core flag, icons)
 │   └── projects.tsx                    # Projects data (title, description, tags, links)
 ├── styles/
@@ -103,7 +103,8 @@ src/
 
 ## 🔧 Notes for Future You
 
-- **Profile details**: `src/data/profile.ts` - set `email` and `resumeUrl` and the buttons appear automatically.
+- **Profile details**: `src/data/profile.ts` - set `resumeUrl` and the Resume button appears in the nav.
+- **Fonts**: Jersey 15 is self-hosted (`src/assets/fonts`), so first paint never waits on Google Fonts.
 - **Parallax speeds**: edit `src/hooks/useParallaxScroll.tsx` to change how fast each layer moves.
 - **Add a parallax layer**: copy an existing `<motion.img>` pattern in `HeroParallaxBackground.tsx`.
 - **Image assets**: hero images are PNG (pixel art); project screenshots are WebP, capped at 1600px wide.
