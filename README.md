@@ -13,9 +13,9 @@ npm run dev
 
 # Build for production
 npm run build
-
-# Deploy the 'dist' folder to Netlify
 ```
+
+Deploy the `dist` folder to Netlify (the repo is linked to Netlify - every push to `main` auto-deploys).
 
 ## 📋 Project Overview
 
@@ -25,69 +25,87 @@ npm run build
 
 ## 📦 Key Packages
 
-| Package       | Purpose                                                                                              |
-| ------------- | ---------------------------------------------------------------------------------------------------- |
-| lenis         | Smooth scrolling - provides a premium, buttery-smooth scroll feel                                    |
-| framer-motion | Parallax animations - moves city layers at different speeds based on scroll position to create depth |
-| motion        | Additional animation utilities                                                                       |
-| @mui/material | UI components, icons, and layout system                                                              |
+| Package       | Purpose                                                           |
+| ------------- | ----------------------------------------------------------------- |
+| lenis         | Smooth scrolling - provides a premium, buttery-smooth scroll feel |
+| motion        | Parallax animations, springs, animated transforms                 |
+| @mui/material | UI components and layout system                                   |
 
 ## How the Parallax Works
 
-The parallax effect is created in `useParallaxScroll.tsx` using Framer Motion's `useTransform`:
+The hero is `position: fixed`, and a `100svh` spacer in normal flow reserves its space, so the content scrolls over the top of it. Parallax progress is measured against the spacer in `useParallaxScroll.tsx`:
 
 ```javascript
-// Different scroll ranges create different movement speeds
-const city1Y = useTransform(scrollY, [0, 800], [0, -390]);
-const city5Y = useTransform(scrollY, [0, 800], [0, -800]);
-// City 5 moves faster than City 1 = deeper parallax depth
+const { scrollYProgress } = useScroll({
+  target: spacerRef,
+  offset: ["start start", "end start"], // 0 -> 1 over one viewport of scroll
+});
+
+const smoothed = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
+const city1Y = useTransform(smoothed, [0, 1], ["0vh", "-34vh"]);
+const city5Y = useTransform(smoothed, [0, 1], ["0vh", "-78vh"]);
 ```
+
+- Distances are in `vh`, so the composition works the same on every screen size.
+- The spring absorbs Lenis' stepped scroll updates, which removes micro-jitter.
+- Layers are promoted with `will-change: transform`, so scrolling is compositor-only and the art is never re-rasterised per frame.
+- `prefers-reduced-motion` freezes the scene and skips Lenis entirely.
 
 Each city layer moves at a different speed - farther layers move slower, closer layers move faster.
 
 ## 🎨 Key Features
 
-- **Multi-layer parallax hero**: 5 city layers + sky/stars/moon
-- **Smooth scroll with Lenis**: removes janky default scroll behavior
-- **Pixel-perfect rendering**: imageRendering: pixelated preserves pixel art quality
-- **Responsive design**: works across devices with viewport-relative sizing
-- **Browser zoom friendly**: parallax layers scale naturally with zoom
+- **Multi-layer parallax hero**: 5 city layers + sky/stars/moon, with the name sandwiched between the skylines
+- **Smooth scroll with Lenis**: `lerp`-based smoothing, tuned to feel smooth without lag
+- **Pixel-perfect rendering**: `imageRendering: pixelated` preserves pixel art quality
+- **Grouped tech stack**: Frontend / Backend / Tools rows with self-hosted icons and a highlighted "core" tier
+- **Project cards**: tags, featured projects, whole-card links and per-card demo/source buttons
+- **Responsive + accessible**: keyboard focus styles, reduced-motion support, 100 Lighthouse accessibility
+- **Social previews**: Open Graph/Twitter meta and a generated `public/og.png`
 
 ## 📁 Project Structure
 
 ```bash
 src/
 ├── pages/
-│   └── Home.tsx                        # Home view - combines background + content
+│   └── Home.tsx                        # Home view - fixed hero + spacer + content
 ├── components/
-│   ├── hero/                           # Hero section visual stack
+│   ├── hero/
 │   │   ├── HeroParallaxBackground.tsx  # Parallax layers (city1-5, sky, moon, stars)
-│   │   └── StarCanvas.tsx              # Canvas-rendered starfield for parallax sky
-│   ├── projects/                       # Projects feature
+│   │   ├── HeroIntro.tsx               # Name, tagline and CTAs inside the parallax
+│   │   └── StarCanvas.tsx              # Canvas-rendered starfield (DPR aware)
+│   ├── projects/
 │   │   ├── ProjectSection.tsx          # Projects grid/section
 │   │   └── ProjectCard.tsx             # Individual project card component
-│   ├── MainContent.tsx                 # Content container (TechStack, Projects, Footer)
-│   ├── TechStack.tsx                   # Tech stack display
+│   ├── NavBar.tsx                      # Fixed nav with scroll-spy
+│   ├── MainContent.tsx                 # Content container (Projects, TechStack, Contact, Footer)
+│   ├── TechStack.tsx                   # Grouped tech stack display
+│   ├── Contact.tsx                     # Contact CTAs
 │   └── Footer.tsx                      # Footer with social links
 ├── hooks/
 │   └── useParallaxScroll.tsx           # Scroll-to-Y transforms for parallax layers
 ├── data/
-│   ├── techStacks.tsx                  # Tech stack data (icons, names)
-│   └── projects.tsx                    # Projects data (title, description, links, images)
+│   ├── profile.ts                      # Name, tagline, socials, email/resume (add yours here)
+│   ├── techStacks.tsx                  # Tech stack data (category, core flag, icons)
+│   └── projects.tsx                    # Projects data (title, description, tags, links)
+├── styles/
+│   └── sections.ts                     # Shared section heading styles
+├── assets/
+│   └── icons/                          # Self-hosted devicon SVGs
 ├── images/
 │   ├── hero/                           # Parallax layer images
-│   └── project/                        # Project screenshots
-├── App.tsx                             # Root app component
+│   └── project/                        # Project screenshots (WebP)
+├── App.tsx                             # Root app component + Lenis setup
 ├── main.tsx                            # React entry point
-├── index.css                           # Global styles (resets)
-└── App.css                             # App-specific styles (scrollbar, root)
+├── index.css                           # Global styles, Lenis CSS, reduced motion
+└── App.css                             # Layout, hero, cards, tech stack, scrollbar
 ```
 
 ## 🔧 Notes for Future You
 
-- **Parallax speeds**: Edit `src/hooks/useParallaxScroll.tsx` to adjust how fast each layer moves
-- **Add new parallax layer**: Copy an existing `<motion.img>` pattern in `HeroParallaxBackground.tsx`
-- **Image assets**: All hero images are in `src/images/hero/`
-- ~~**Deployment**: Run `npm run build` and drag the dist folder to Netlify~~
-- **Deployment**: GitHub repo is linked to Netlify - every push to `main` auto-deploys the site
-- **Browser zoom**: The city5v2 layer uses CSS background with viewport units to handle Ctrl+/Ctrl- gracefully
+- **Profile details**: `src/data/profile.ts` - set `email` and `resumeUrl` and the buttons appear automatically.
+- **Parallax speeds**: edit `src/hooks/useParallaxScroll.tsx` to change how fast each layer moves.
+- **Add a parallax layer**: copy an existing `<motion.img>` pattern in `HeroParallaxBackground.tsx`.
+- **Image assets**: hero images are PNG (pixel art); project screenshots are WebP, capped at 1600px wide.
+- **Deployment**: GitHub repo is linked to Netlify - every push to `main` auto-deploys the site.
+- **Social preview**: replace `/og.png` and update `og:image` to an absolute URL once the domain is known.

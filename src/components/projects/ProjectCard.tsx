@@ -1,11 +1,4 @@
-import {
-  Card,
-  CardActions,
-  CardContent,
-  CardMedia,
-  Typography,
-  Button,
-} from "@mui/material";
+import { Card, CardActions, CardContent, Button, Typography, Box } from "@mui/material";
 
 interface ProjectCardProps {
   title: string;
@@ -13,6 +6,8 @@ interface ProjectCardProps {
   image: string;
   githubUrl: string;
   demoUrl?: string;
+  tags: string[];
+  featured?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -21,62 +16,88 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   image,
   githubUrl,
   demoUrl,
+  tags,
+  featured = false,
 }) => {
-  const FIXED_IMAGE_HEIGHT = 200;
+  const primaryUrl = demoUrl ?? githubUrl;
+
   return (
     <Card
+      elevation={0}
+      className={`project-card${featured ? " is-featured" : ""}`}
       sx={{
-        mb: 4,
-        width: "100%",
-        backgroundColor: "rgba(255, 255, 255, 0.05)",
-        border: "1px solid rgba(255, 255, 255, 0.1)",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: featured
+          ? "rgba(255,105,180,.05)"
+          : "rgba(255,255,255,.04)",
+        border: `1px solid ${
+          featured ? "rgba(255,105,180,.35)" : "rgba(193,255,228,.14)"
+        }`,
+        borderRadius: "2px",
         color: "white",
-        textDecoration: "none",
+        overflow: "hidden",
+        transition: "border-color .2s ease, box-shadow .2s ease",
         "&:hover": {
-          transform: "scale(1.02)",
-          transition: "transform 0.3s ease-in-out",
+          borderColor: "rgba(255,105,180,.6)",
+          boxShadow:
+            "0 0 0 1px rgba(255,105,180,.18), 0 16px 36px rgba(0,0,0,.35)",
         },
       }}
     >
-      <CardMedia
-        component="img"
-        height={FIXED_IMAGE_HEIGHT}
-        image={image}
-        alt={`${title} project image`}
-        sx={{ objectFit: "cover" }}
-      />
+      <Box className="project-card__body">
+        <div className="project-card__media">
+          <img
+            className="project-card__img"
+            src={image}
+            alt={`${title} screenshot`}
+            loading="lazy"
+            decoding="async"
+            width={1280}
+            height={720}
+          />
+        </div>
 
-      <CardContent>
-        <Typography
-          variant="h5"
-          component="div"
-          sx={{ fontFamily: '"Jersey 15", sans-serif' }}
-        >
-          {title}
-        </Typography>
-        <Typography variant="body2" sx={{ mt: 1, color: "#c1ffe4" }}>
-          {description}
-        </Typography>
-      </CardContent>
+        <CardContent className="project-card__content">
+          {featured && (
+            <span className="project-card__badge">Featured</span>
+          )}
 
-      <CardActions sx={{ justifyContent: "flex-end", gap: 1, px: 2, pb: 2 }}>
+          <Typography
+            variant="h5"
+            component="h3"
+            className="project-card__title"
+          >
+            {title}
+          </Typography>
+
+          <Typography
+            variant="body2"
+            component="p"
+            className="project-card__description"
+          >
+            {description}
+          </Typography>
+
+          <ul className="project-card__tags" aria-label="Technologies used">
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </CardContent>
+      </Box>
+
+      <CardActions className="project-card__actions">
         {demoUrl && (
           <Button
             size="small"
             href={demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            sx={{
-              color: "#FFFFFF",
-              backgroundColor: "#521e96",
-              textTransform: "none",
-              fontFamily: '"Jersey 15", sans-serif',
-              fontSize: "1rem",
-              px: 1.5,
-              "&:hover": { color: "#FFFFFF", backgroundColor: "#964ef3" },
-            }}
+            className="project-btn project-btn--demo"
           >
-            Live Demo
+            Live demo <span aria-hidden="true">↗</span>
           </Button>
         )}
         <Button
@@ -84,19 +105,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          sx={{
-            color: "#FFFFFF",
-            backgroundColor: "#25206b",
-            textTransform: "none",
-            fontFamily: '"Jersey 15", sans-serif',
-            fontSize: "1rem",
-            px: 1.5,
-            "&:hover": { color: "#FFFFFF", backgroundColor: "#4f45e2" },
-          }}
+          className="project-btn"
         >
-          GitHub
+          Source <span aria-hidden="true">↗</span>
         </Button>
       </CardActions>
+
+      {/* Stretched link: the whole card opens the primary destination, while
+          the buttons above stay independently clickable. */}
+      <a
+        className="project-card__overlay"
+        href={primaryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${title}`}
+      />
     </Card>
   );
 };
