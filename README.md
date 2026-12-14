@@ -42,8 +42,8 @@ const { scrollYProgress } = useScroll({
 });
 
 const smoothed = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
-const city1Y = useTransform(smoothed, [0, 1], ["0vh", "-34vh"]);
-const city4Y = useTransform(smoothed, [0, 1], ["0vh", "-66vh"]);
+const city1Y = useTransform(smoothed, [0, 1], ["0vh", "-46vh"]);
+const city4Y = useTransform(smoothed, [0, 1], ["0vh", "-88vh"]);
 ```
 
 - Distances are in `vh`, so the composition works the same on every screen size.

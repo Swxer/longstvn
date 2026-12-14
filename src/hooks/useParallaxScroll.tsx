@@ -25,15 +25,17 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   });
 
   // Distances are in viewport units, so the composition scales with the screen.
-  const skyY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);
-  const starsY = useTransform(progress, [0, 1], ["0vh", "-5vh"]);
+  // The nearer backdrop layers track close to page speed so the in-flow
+  // skyline/body group does not feel like it is rushing past the scene.
+  const skyY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
+  const starsY = useTransform(progress, [0, 1], ["0vh", "-9vh"]);
   const moonY = useTransform(progress, [0, 1], ["0vh", "-2vh"]);
   const contentY = useTransform(progress, [0, 1], ["0vh", "-16vh"]);
 
-  const city1Y = useTransform(progress, [0, 1], ["0vh", "-34vh"]);
-  const city2Y = useTransform(progress, [0, 1], ["0vh", "-44vh"]);
-  const city3Y = useTransform(progress, [0, 1], ["0vh", "-54vh"]);
-  const city4Y = useTransform(progress, [0, 1], ["0vh", "-66vh"]);
+  const city1Y = useTransform(progress, [0, 1], ["0vh", "-46vh"]);
+  const city2Y = useTransform(progress, [0, 1], ["0vh", "-60vh"]);
+  const city3Y = useTransform(progress, [0, 1], ["0vh", "-74vh"]);
+  const city4Y = useTransform(progress, [0, 1], ["0vh", "-88vh"]);
 
   const introOpacity = useTransform(progress, [0, 0.5, 0.72], [1, 1, 0]);
   // Also remove the hero copy from the tab order once it has faded out.
