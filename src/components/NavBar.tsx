@@ -3,7 +3,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/rea
 import { hasResume, profile } from "../data/profile";
 
 const LINKS = [
-  { id: "work", label: "Projects" },
+  { id: "projects", label: "Projects" },
   { id: "stack", label: "Stack" },
 ];
 

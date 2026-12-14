@@ -5,7 +5,7 @@ import { sectionTitleSx } from "../../styles/sections";
 
 const ProjectSection = () => {
   return (
-    <section id="work" className="section">
+    <section id="projects" className="section">
       <Container maxWidth="lg">
         <Typography variant="h2" component="h2" sx={sectionTitleSx}>
           Projects
