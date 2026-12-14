@@ -1,45 +1,29 @@
-import { motion } from "motion/react";
-import type { HeroParallax } from "../../hooks/useParallaxScroll";
+import type { RefObject } from "react";
 import city5v2 from "../../images/hero/city5-2.png";
 
 interface HeroForegroundProps {
-  parallax: HeroParallax;
+  /** Also the scroll target for the backdrop parallax. */
+  target: RefObject<HTMLDivElement | null>;
 }
 
 /**
- * The street-level layer lives above the page content, so Projects rises
- * behind the near skyline instead of slicing through it. It dissolves as the
- * content takes over.
+ * The near skyline lives in the normal document flow, directly above the body.
+ * Both scroll at page speed, so the content starts at the city's ground line
+ * (which is the same #010127 as the page) and can never cut through it — no
+ * opacity fade required.
  */
-const HeroForeground = ({ parallax }: HeroForegroundProps) => {
+const HeroForeground = ({ target }: HeroForegroundProps) => {
   return (
-    <div className="hero-foreground" aria-hidden="true">
-      <motion.div
-        style={{
-          position: "absolute",
-          bottom: "-95vh",
-          left: 0,
-          right: 0,
-          height: "120vh",
-          backgroundImage: `url(${city5v2})`,
-          backgroundSize: "auto 145%",
-          backgroundPosition: "center 80%",
-          backgroundRepeat: "no-repeat",
-          imageRendering: "pixelated",
-          willChange: "transform, opacity",
-          pointerEvents: "none",
-          y: parallax.city5Y,
-          opacity: parallax.city5Opacity,
-        }}
+    <div className="hero-foreground" ref={target} aria-hidden="true">
+      <div
+        className="hero-foreground__skyline"
+        style={{ backgroundImage: `url(${city5v2})` }}
       />
 
-      <motion.div
-        className="hero__cue"
-        style={{ opacity: parallax.cueOpacity }}
-      >
+      <div className="hero__cue">
         <span>Scroll</span>
         <span>↓</span>
-      </motion.div>
+      </div>
     </div>
   );
 };

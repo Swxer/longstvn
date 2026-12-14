@@ -2,12 +2,11 @@ import type { RefObject } from "react";
 import { useScroll, useSpring, useTransform } from "motion/react";
 
 /**
- * Scroll-linked parallax for the hero.
+ * Scroll-linked parallax for the fixed backdrop.
  *
- * The hero is fixed, so progress is measured against the normal-flow spacer
- * that reserves its space (and not against the fixed element, which never
- * moves). That keeps the effect tied to one viewport of scrolling on every
- * screen size. A spring sits between the scroll position and the layers so
+ * The near skyline is part of the page flow, so it doubles as the scroll
+ * target: progress runs from when it fills the viewport to when it has
+ * scrolled away. A spring sits between the scroll position and the layers so
  * Lenis' stepping does not show up as micro-jitter.
  */
 export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
@@ -35,18 +34,12 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   const city2Y = useTransform(progress, [0, 1], ["0vh", "-44vh"]);
   const city3Y = useTransform(progress, [0, 1], ["0vh", "-54vh"]);
   const city4Y = useTransform(progress, [0, 1], ["0vh", "-66vh"]);
-  const city5Y = useTransform(progress, [0, 1], ["0vh", "-78vh"]);
 
   const introOpacity = useTransform(progress, [0, 0.5, 0.72], [1, 1, 0]);
   // Also remove the hero copy from the tab order once it has faded out.
   const introVisibility = useTransform(progress, (value) =>
     value > 0.7 ? "hidden" : "visible",
   );
-
-  // The near skyline dissolves while the content rises behind it, so the
-  // transition is never a straight cut across the buildings.
-  const city5Opacity = useTransform(progress, [0.25, 0.62], [1, 0]);
-  const cueOpacity = useTransform(progress, [0, 0.05], [1, 0]);
 
   return {
     skyY,
@@ -57,11 +50,8 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
     city2Y,
     city3Y,
     city4Y,
-    city5Y,
     introOpacity,
     introVisibility,
-    city5Opacity,
-    cueOpacity,
   };
 };
 

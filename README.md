@@ -33,29 +33,29 @@ Deploy the `dist` folder to Netlify (the repo is linked to Netlify - every push 
 
 ## How the Parallax Works
 
-The hero is `position: fixed`, and a `100svh` spacer in normal flow reserves its space, so the content scrolls over the top of it. Parallax progress is measured against the spacer in `useParallaxScroll.tsx`:
+The backdrop is `position: fixed`; the near skyline is a normal-flow `100svh` section that doubles as the scroll target, so parallax progress runs for exactly one viewport. The body starts at that skyline's ground line and scrolls at the same speed, which makes the junction seamless (the ground in the art is the same `#010127` as the page).
 
 ```javascript
 const { scrollYProgress } = useScroll({
-  target: spacerRef,
+  target: foregroundRef,
   offset: ["start start", "end start"], // 0 -> 1 over one viewport of scroll
 });
 
 const smoothed = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
 const city1Y = useTransform(smoothed, [0, 1], ["0vh", "-34vh"]);
-const city5Y = useTransform(smoothed, [0, 1], ["0vh", "-78vh"]);
+const city4Y = useTransform(smoothed, [0, 1], ["0vh", "-66vh"]);
 ```
 
 - Distances are in `vh`, so the composition works the same on every screen size.
 - The spring absorbs Lenis' stepped scroll updates, which removes micro-jitter.
-- Layers are promoted with `will-change: transform`, so scrolling is compositor-only and the art is never re-rasterised per frame.
+- Backdrop layers are promoted with `will-change: transform`, so scrolling is compositor-only and the art is never re-rasterised per frame.
 - Motion runs regardless of the OS "reduce motion" setting, because the hero is the point of the site.
 
 Each city layer moves at a different speed - farther layers move slower, closer layers move faster.
 
 ## 🎨 Key Features
 
-- **Multi-layer parallax hero**: 5 city layers + sky/stars/moon, with the name sandwiched between the skylines
+- **Multi-layer parallax hero**: 4 parallaxing skylines + sky/stars/moon, with the near city in the page flow
 - **Smooth scroll with Lenis**: `lerp`-based smoothing, tuned to feel smooth without lag
 - **Pixel-perfect rendering**: `imageRendering: pixelated` preserves pixel art quality
 - **Grouped tech stack**: Frontend / Backend / Tools rows with self-hosted, full-colour icons
@@ -72,7 +72,7 @@ src/
 ├── components/
 │   ├── hero/
 │   │   ├── HeroParallaxBackground.tsx  # Parallax layers (city1-4, sky, moon, stars)
-│   │   ├── HeroForeground.tsx          # Near skyline above the content, dissolves on scroll
+│   │   ├── HeroForeground.tsx          # Near skyline in the page flow; body starts at its ground line
 │   │   ├── HeroIntro.tsx               # Name and CTAs, buried behind the cities
 │   │   └── StarCanvas.tsx              # Canvas-rendered starfield (DPR aware)
 │   ├── projects/
