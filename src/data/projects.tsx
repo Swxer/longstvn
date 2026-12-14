@@ -13,7 +13,6 @@ export interface Project {
   githubUrl: string;
   demoUrl?: string;
   tags: string[];
-  featured?: boolean;
 }
 
 export const projects: Project[] = [
@@ -24,7 +23,6 @@ export const projects: Project[] = [
     image: SnakeSSH,
     githubUrl: "https://github.com/Swxer/Multiplayer-CLI-Snake",
     tags: ["C#", ".NET", "SignalR", "GCP"],
-    featured: true,
   },
   {
     title: "Instacook",
@@ -34,7 +32,6 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Swxer/Instacook",
     demoUrl: "https://instacook-app.netlify.app/",
     tags: ["React", "TypeScript", "GraphQL", "Node.js"],
-    featured: true,
   },
   {
     title: "Guitar Tab Transcriber",

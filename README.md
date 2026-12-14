@@ -49,7 +49,7 @@ const city5Y = useTransform(smoothed, [0, 1], ["0vh", "-78vh"]);
 - Distances are in `vh`, so the composition works the same on every screen size.
 - The spring absorbs Lenis' stepped scroll updates, which removes micro-jitter.
 - Layers are promoted with `will-change: transform`, so scrolling is compositor-only and the art is never re-rasterised per frame.
-- `prefers-reduced-motion` freezes the scene and skips Lenis entirely.
+- Motion runs regardless of the OS "reduce motion" setting, because the hero is the point of the site.
 
 Each city layer moves at a different speed - farther layers move slower, closer layers move faster.
 
@@ -58,8 +58,8 @@ Each city layer moves at a different speed - farther layers move slower, closer 
 - **Multi-layer parallax hero**: 5 city layers + sky/stars/moon, with the name sandwiched between the skylines
 - **Smooth scroll with Lenis**: `lerp`-based smoothing, tuned to feel smooth without lag
 - **Pixel-perfect rendering**: `imageRendering: pixelated` preserves pixel art quality
-- **Grouped tech stack**: Frontend / Backend / Tools rows with self-hosted icons and a highlighted "core" tier
-- **Project cards**: tags, featured projects, whole-card links and per-card demo/source buttons
+- **Grouped tech stack**: Frontend / Backend / Tools rows with self-hosted, full-colour icons
+- **Project cards**: tags, whole-card links and per-card demo/source buttons
 - **Responsive + accessible**: keyboard focus styles, reduced-motion support, 100 Lighthouse accessibility
 - **Social previews**: Open Graph/Twitter meta and a generated `public/og.png`
 
@@ -85,7 +85,7 @@ src/
 ├── hooks/
 │   └── useParallaxScroll.tsx           # Scroll-to-Y transforms for parallax layers
 ├── data/
-│   ├── profile.ts                      # Name, tagline, socials, email/resume (add yours here)
+│   ├── profile.ts                      # Name, socials, email/resume (add yours here)
 │   ├── techStacks.tsx                  # Tech stack data (category, core flag, icons)
 │   └── projects.tsx                    # Projects data (title, description, tags, links)
 ├── styles/

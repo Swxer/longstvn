@@ -1,10 +1,5 @@
 import type { RefObject } from "react";
-import {
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { useScroll, useSpring, useTransform } from "motion/react";
 
 /**
  * Scroll-linked parallax for the hero.
@@ -16,24 +11,19 @@ import {
  * Lenis' stepping does not show up as micro-jitter.
  */
 export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
-  const prefersReducedMotion = useReducedMotion();
-
   const { scrollYProgress } = useScroll({
     target,
     offset: ["start start", "end start"],
   });
 
-  const smoothed = useSpring(scrollYProgress, {
+  // The motion is the point of this hero, so it runs regardless of OS
+  // animation settings.
+  const progress = useSpring(scrollYProgress, {
     stiffness: 140,
     damping: 30,
     mass: 0.35,
     restDelta: 0.001,
   });
-
-  // One derived value, so "prefers-reduced-motion" freezes the whole scene.
-  const progress = useTransform(smoothed, (value) =>
-    prefersReducedMotion ? 0 : value,
-  );
 
   // Distances are in viewport units, so the composition scales with the screen.
   const skyY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);

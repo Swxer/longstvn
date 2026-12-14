@@ -20,8 +20,6 @@ export interface TechSkill {
   name: string;
   icon: string;
   category: TechCategory;
-  /** Highlighted as something I reach for first. */
-  core?: boolean;
 }
 
 export const techCategories: TechCategory[] = [
@@ -31,16 +29,16 @@ export const techCategories: TechCategory[] = [
 ];
 
 export const techSkills: TechSkill[] = [
-  { name: "React", icon: react, category: "Frontend", core: true },
-  { name: "TypeScript", icon: typescript, category: "Frontend", core: true },
+  { name: "React", icon: react, category: "Frontend" },
+  { name: "TypeScript", icon: typescript, category: "Frontend" },
   { name: "JavaScript", icon: javascript, category: "Frontend" },
   { name: "HTML", icon: html5, category: "Frontend" },
   { name: "CSS", icon: css3, category: "Frontend" },
   { name: "Material UI", icon: materialui, category: "Frontend" },
   { name: "Tailwind CSS", icon: tailwindcss, category: "Frontend" },
   { name: "Bootstrap", icon: bootstrap, category: "Frontend" },
-  { name: "Node.js", icon: nodejs, category: "Backend", core: true },
-  { name: "C#", icon: csharp, category: "Backend", core: true },
+  { name: "Node.js", icon: nodejs, category: "Backend" },
+  { name: "C#", icon: csharp, category: "Backend" },
   { name: "Python", icon: python, category: "Backend" },
   { name: "Java", icon: java, category: "Backend" },
   { name: "Git", icon: git, category: "Tools & Infra" },

@@ -14,7 +14,7 @@ import moon from "../../images/hero/moon.png";
 interface HeroParallaxBackgroundProps {
   /** The hero element the scroll progress is measured against. */
   target: RefObject<HTMLElement | null>;
-  /** Name, tagline and CTAs, sandwiched between the back and front cities. */
+  /** Name and CTAs, sandwiched between the back and front cities. */
   children?: ReactNode;
 }
 

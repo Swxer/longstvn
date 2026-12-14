@@ -1,7 +1,7 @@
 import { Container, Typography, Grid } from "@mui/material";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../../data/projects";
-import { sectionLedeSx, sectionTitleSx } from "../../styles/sections";
+import { sectionTitleSx } from "../../styles/sections";
 
 const ProjectSection = () => {
   return (
@@ -10,14 +10,10 @@ const ProjectSection = () => {
         <Typography variant="h2" component="h2" sx={sectionTitleSx}>
           Projects
         </Typography>
-        <Typography variant="body1" component="p" sx={sectionLedeSx}>
-          A few things I&apos;ve built - shipped apps, hackathon experiments,
-          and games.
-        </Typography>
 
-        <Grid container spacing={3}>
+        <Grid container spacing={4} sx={{ mt: 2.5 }}>
           {projects.map((project) => (
-            <Grid key={project.title} size={{ xs: 12, sm: 6 }}>
+            <Grid key={project.title} size={{ xs: 12, sm: 6, md: 4 }}>
               <ProjectCard
                 title={project.title}
                 description={project.description}
@@ -25,7 +21,6 @@ const ProjectSection = () => {
                 githubUrl={project.githubUrl}
                 demoUrl={project.demoUrl}
                 tags={project.tags}
-                featured={project.featured}
               />
             </Grid>
           ))}

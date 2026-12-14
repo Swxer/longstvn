@@ -4,7 +4,7 @@ import {
   techSkills,
   type TechCategory,
 } from "../data/techStacks";
-import { sectionLedeSx, sectionTitleSx } from "../styles/sections";
+import { sectionTitleSx } from "../styles/sections";
 
 const TechStack = () => {
   return (
@@ -12,9 +12,6 @@ const TechStack = () => {
       <Box className="section__inner">
         <Typography variant="h2" component="h2" sx={sectionTitleSx}>
           Technology Stack
-        </Typography>
-        <Typography variant="body1" component="p" sx={sectionLedeSx}>
-          The tools I reach for most, grouped by where they sit in a project.
         </Typography>
 
         <div className="tech-grid">
@@ -26,10 +23,7 @@ const TechStack = () => {
                 {techSkills
                   .filter((skill) => skill.category === category)
                   .map((skill) => (
-                    <li
-                      className={`tech-tile${skill.core ? " is-core" : ""}`}
-                      key={skill.name}
-                    >
+                    <li className="tech-tile" key={skill.name}>
                       <img
                         className="tech-tile__icon"
                         src={skill.icon}

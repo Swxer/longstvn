@@ -6,13 +6,6 @@ import Home from "./pages/Home";
 
 function App() {
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    // Respect the OS setting: no hijacked scrolling, no parallax.
-    if (prefersReducedMotion) return;
-
     const lenis = new Lenis({
       lerp: 0.09,
       wheelMultiplier: 1,

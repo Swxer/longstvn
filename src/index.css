@@ -85,7 +85,7 @@ html.lenis body {
 
 /* Sections stop just below the fixed nav bar when linked to. */
 [id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 56px;
 }
 
 @media (prefers-reduced-motion: reduce) {

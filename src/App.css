@@ -48,7 +48,7 @@
 }
 
 .nav.is-scrolled {
-  background-color: rgba(1, 1, 39, 0.88);
+  background-color: #010127;
   border-bottom-color: rgba(193, 255, 228, 0.14);
 }
 
@@ -143,20 +143,12 @@
     0 0 80px rgba(111, 0, 255, 0.45);
 }
 
-.hero__tagline {
-  max-width: 36rem;
-  margin: 16px auto 0;
-  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(1, 1, 39, 0.7);
-}
-
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 28px;
   pointer-events: auto;
 }
 
@@ -265,37 +257,29 @@
   padding: 18px 20px 8px !important;
 }
 
-.project-card__badge {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 2px 8px;
-  font-family: "Jersey 15", sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  color: #ffd6ec;
-  text-transform: uppercase;
-  background-color: rgba(255, 105, 180, 0.16);
-  border: 1px solid rgba(255, 105, 180, 0.45);
+.project-card__content {
+  padding: 14px 16px 6px !important;
 }
 
 .project-card__title {
   font-family: "Jersey 15", sans-serif !important;
-  font-size: 1.5rem !important;
+  font-size: 1.25rem !important;
   line-height: 1.2 !important;
   color: #fff !important;
 }
 
 .project-card__description {
-  margin-top: 8px !important;
+  margin-top: 6px !important;
   color: rgba(193, 255, 228, 0.88) !important;
-  line-height: 1.55 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.5 !important;
 }
 
 .project-card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 14px 0 0;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -313,15 +297,15 @@
   position: relative;
   z-index: 2;
   justify-content: flex-end !important;
-  gap: 8px;
-  padding: 12px 20px 18px !important;
+  gap: 6px;
+  padding: 10px 16px 14px !important;
 }
 
 .project-btn {
-  padding: 6px 12px !important;
+  padding: 5px 10px !important;
   color: #fff !important;
   font-family: "Jersey 15", sans-serif !important;
-  font-size: 0.95rem !important;
+  font-size: 0.9rem !important;
   letter-spacing: 0.03em;
   text-transform: none !important;
   background-color: #25206b !important;
@@ -355,7 +339,7 @@
   display: flex;
   flex-direction: column;
   gap: 26px;
-  margin-top: 8px;
+  margin-top: 28px;
 }
 
 .tech-group {
@@ -411,27 +395,11 @@
   border-color: rgba(193, 255, 228, 0.16);
 }
 
-.tech-tile.is-core {
-  border-color: rgba(255, 105, 180, 0.28);
-  background-color: rgba(255, 105, 180, 0.06);
-}
-
 .tech-tile__icon {
   width: 40px;
   height: 40px;
   object-fit: contain;
-  filter: grayscale(1) brightness(1.7);
-  opacity: 0.72;
-  transition:
-    filter 0.18s ease,
-    opacity 0.18s ease,
-    transform 0.18s ease;
-}
-
-.tech-tile:hover .tech-tile__icon,
-.tech-tile.is-core .tech-tile__icon {
-  filter: none;
-  opacity: 1;
+  transition: transform 0.18s ease;
 }
 
 .tech-tile:hover .tech-tile__icon {
@@ -441,12 +409,8 @@
 .tech-tile__name {
   font-size: 0.72rem;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.78);
   text-align: center;
-}
-
-.tech-tile.is-core .tech-tile__name {
-  color: #fff;
 }
 
 /* ------------------------------------------------------------------

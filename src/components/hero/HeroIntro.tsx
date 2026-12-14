@@ -9,7 +9,6 @@ const HeroIntro = () => {
   return (
     <>
       <h1 className="hero__name">{profile.name}</h1>
-      <p className="hero__tagline">{profile.tagline}</p>
 
       <div className="hero__cta">
         <a className="pixel-btn pixel-btn--primary" href="#work">

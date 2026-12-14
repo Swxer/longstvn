@@ -1,4 +1,11 @@
-import { Card, CardActions, CardContent, Button, Typography, Box } from "@mui/material";
+import {
+  Card,
+  CardActions,
+  CardContent,
+  Button,
+  Typography,
+  Box,
+} from "@mui/material";
 
 interface ProjectCardProps {
   title: string;
@@ -7,7 +14,6 @@ interface ProjectCardProps {
   githubUrl: string;
   demoUrl?: string;
   tags: string[];
-  featured?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -17,32 +23,27 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   githubUrl,
   demoUrl,
   tags,
-  featured = false,
 }) => {
   const primaryUrl = demoUrl ?? githubUrl;
 
   return (
     <Card
       elevation={0}
-      className={`project-card${featured ? " is-featured" : ""}`}
+      className="project-card"
       sx={{
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        bgcolor: featured
-          ? "rgba(255,105,180,.05)"
-          : "rgba(255,255,255,.04)",
-        border: `1px solid ${
-          featured ? "rgba(255,105,180,.35)" : "rgba(193,255,228,.14)"
-        }`,
+        bgcolor: "rgba(255,255,255,.04)",
+        border: "1px solid rgba(193,255,228,.14)",
         borderRadius: "2px",
         color: "white",
         overflow: "hidden",
         transition: "border-color .2s ease, box-shadow .2s ease",
         "&:hover": {
-          borderColor: "rgba(255,105,180,.6)",
+          borderColor: "rgba(193,255,228,.45)",
           boxShadow:
-            "0 0 0 1px rgba(255,105,180,.18), 0 16px 36px rgba(0,0,0,.35)",
+            "0 0 0 1px rgba(193,255,228,.12), 0 14px 30px rgba(0,0,0,.32)",
         },
       }}
     >
@@ -60,10 +61,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
 
         <CardContent className="project-card__content">
-          {featured && (
-            <span className="project-card__badge">Featured</span>
-          )}
-
           <Typography
             variant="h5"
             component="h3"
