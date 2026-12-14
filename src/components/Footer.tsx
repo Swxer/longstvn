@@ -31,8 +31,8 @@ const Footer = () => {
         src={oiia}
         alt=""
         aria-hidden="true"
-        width={80}
-        height={80}
+        width={88}
+        height={88}
         loading="lazy"
         decoding="async"
       />

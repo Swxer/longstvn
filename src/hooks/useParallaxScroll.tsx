@@ -22,8 +22,8 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   // The nearer backdrop layers track close to page speed so the in-flow
   // skyline/body group does not feel like it is rushing past the scene.
   const skyY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
-  const starsY = useTransform(progress, [0, 1], ["0vh", "-9vh"]);
-  const moonY = useTransform(progress, [0, 1], ["0vh", "-2vh"]);
+  const starsY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);
+  const moonY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
   const contentY = useTransform(progress, [0, 1], ["0vh", "-16vh"]);
 
   const city1Y = useTransform(progress, [0, 1], ["0vh", "-46vh"]);

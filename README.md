@@ -107,6 +107,6 @@ src/
 - **Fonts**: Jersey 15 is self-hosted (`src/assets/fonts`), so first paint never waits on Google Fonts.
 - **Parallax speeds**: edit `src/hooks/useParallaxScroll.tsx` to change how fast each layer moves.
 - **Add a parallax layer**: copy an existing `<motion.img>` pattern in `HeroParallaxBackground.tsx`.
-- **Image assets**: hero images are PNG (pixel art); project screenshots are WebP, capped at 1600px wide.
+- **Image assets**: hero images are PNG (pixel art); project screenshots are WebP, capped at 1200px wide at quality 90.
 - **Deployment**: GitHub repo is linked to Netlify - every push to `main` auto-deploys the site.
 - **Social preview**: replace `/og.png` and update `og:image` to an absolute URL once the domain is known.
