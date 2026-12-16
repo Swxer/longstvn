@@ -21,9 +21,9 @@ export const useParallaxScroll = (target: RefObject<HTMLElement | null>) => {
   // Distances are in viewport units, so the composition scales with the screen.
   // The nearer backdrop layers track close to page speed so the in-flow
   // skyline/body group does not feel like it is rushing past the scene.
-  const skyY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
-  const starsY = useTransform(progress, [0, 1], ["0vh", "-3vh"]);
-  const moonY = useTransform(progress, [0, 1], ["0vh", "-6vh"]);
+  const skyY = useTransform(progress, [0, 1], ["0vh", "-1vh"]);
+  const starsY = useTransform(progress, [0, 1], ["0vh", "-2vh"]);
+  const moonY = useTransform(progress, [0, 1], ["0vh", "-4vh"]);
   const contentY = useTransform(progress, [0, 1], ["0vh", "-16vh"]);
 
   const city1Y = useTransform(progress, [0, 1], ["0vh", "-46vh"]);
